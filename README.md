@@ -15,16 +15,6 @@ See the example files, both generated with 'aaaaaaaaaaaaaaaa' as the secret.
 - [Example PDF file](example.pdf)
 - [Example text file](example.txt)
 
-![Example as PNG](example.png "Example OTP Sheet")
+![Example as PNG](example.png "Example OTP # More about Coinkite
 
-
-## More about Coinkite
-
-_Join The Most Powerful Bitcoin Platform_
-
-Coinkite is the leading [bitcoin wallet](https://coinkite.com/faq/features) with
-[multi-signature](https://coinkite.com/faq/multisig),
-[bank-grade security](https://coinkite.com/faq/security),
-[developer's API](https://coinkite.com/faq/developers) and [hardcore privacy](https://coinkite.com/privacy).
-
-[Get Your Account Today!](https://coinkite.com/)
+[Learn more about Coinkite](https://coinkite.com/)
