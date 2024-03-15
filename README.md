@@ -15,6 +15,8 @@ See the example files, both generated with 'aaaaaaaaaaaaaaaa' as the secret.
 - [Example PDF file](example.pdf)
 - [Example text file](example.txt)
 
-![Example as PNG](example.png "Example OTP # More about Coinkite
+![Example as PNG](example.png "Example OTP Sheet")
+
+# More about Coinkite
 
 [Learn more about Coinkite](https://coinkite.com/)
