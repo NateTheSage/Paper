@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "paper-otp"
+version = "0.1.0.dev0"
+description = "One-time codes you can fold: printable cards of single-use codes"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT AND BSD-2-Clause"
+license-files = ["licence.md"]
+dependencies = ["reportlab>=4.0.4"]
+
+[project.scripts]
+paper-otp = "paper_otp:main"
+
+[project.urls]
+Source = "https://github.com/NateTheSage/Paper"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["paper_otp.py", "paper_cards.py"]

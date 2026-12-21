@@ -35,3 +35,9 @@ jobs:
         run: |
           python paper_otp.py new card.pdf
           python paper_otp.py text card.secret > /dev/null
+      - name: Install the package and use it from elsewhere
+        run: |
+          pip install .
+          cd "$RUNNER_TEMP"
+          paper-otp new card.pdf
+          python -c "import paper_cards as p; print(p.Card.new(p.SQLiteStorage('cards.db')).challenge())"
