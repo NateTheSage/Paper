@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Paper OTP logo">
+<title>Paper OTP logo</title>
+<rect width="512" height="512" rx="96" fill="#FFD84D"/>
+<path fill="#FFFFFF"  d="M92.2 69.4L419.8 69.4L419.8 264L92.2 264Z"/>
+<path fill="#EDEEF2"  d="M92.2 264L419.8 264L452.6 448.3L59.4 448.3Z"/>
+<path fill="#1F4FD8"  d="M122.9 110.4L158.7 110.4L158.7 223L122.9 223Z"/>
+<path fill="#D9362B"  d="M165.6 299.8L202.8 299.8L196.8 407.4L155.4 407.4Z"/>
+<path fill="#D9362B"  d="M213.4 299.8L250.7 299.8L250.1 407.4L208.7 407.4Z"/>
+<path fill="#1F4FD8"  d="M261.1 110.4L297 110.4L297 223L261.1 223Z"/>
+<path fill="#1F4FD8"  d="M307.2 110.4L343 110.4L343 223L307.2 223Z"/>
+<path fill="#D9362B"  d="M357.1 299.8L394.3 299.8L409.8 407.4L368.4 407.4Z"/>
+<path fill="#1B1B1F"  d="M92.2 260.4L419.8 260.4L419.8 267.6L92.2 267.6Z"/>
+</svg>
