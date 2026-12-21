@@ -61,6 +61,41 @@ error, so it's easy to use from a script.
 - **Limit wrong guesses.** Six digits is only a million possibilities.
 - **Protect the secret.** Treat it like a password database.
 
+The draft library below does the first two for you.
+
+## Python library (draft)
+
+`paper_cards.py` picks the positions, remembers which codes were used, and locks a
+card after five wrong codes in a row. **It hasn't been independently reviewed, so
+don't protect anything important with it yet.** The API may still change.
+
+```python
+from paper_cards import Card, SQLiteStorage
+
+storage = SQLiteStorage("cards.db")
+
+# Set up: save card.id with the user's account, and have them print the PDF
+card = Card.new(storage)
+pdf = card.pdf()
+
+# Log in, after checking their password
+card = Card.load(storage, card.id)
+position = card.challenge()     # "B7": random, and never one already used
+card.verify("812658")           # True once, then B7 is spent
+card.remaining                  # 99
+card.running_low                # True at 10 codes or fewer
+```
+
+- `challenge()` gives the same position until it's answered, so nobody can keep
+  asking until they get one they've seen.
+- After too many wrong codes, `challenge()` and `verify()` raise `CardLocked` until
+  you call `card.unlock()`. When every code is used, `challenge()` raises `CardUsedUp`.
+- Always check the password first. Otherwise anyone can lock someone else's card.
+- The database holds the secrets unencrypted, because checking a code needs them.
+- To use another database, write a class with the same four methods as `MemoryStorage`.
+
+To install it, along with a `paper-otp` command, run `pip install .` in this folder.
+
 ## How the codes work
 
 Codes are standard HOTP ([RFC 4226](https://www.rfc-editor.org/rfc/rfc4226)), with
