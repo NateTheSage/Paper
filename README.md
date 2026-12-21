@@ -1,57 +1,91 @@
-# Paper OTP
+![Paper OTP: one-time codes you can fold](assets/banner.svg)
 
-## Paper OTP Code Generator
+[![Tests](https://github.com/NateTheSage/Paper/actions/workflows/tests.yml/badge.svg)](https://github.com/NateTheSage/Paper/actions/workflows/tests.yml)
 
-Manage a single-page PDF containing single-use numeric tokens. The tokens
-are generated using the HOTP algorithm (RFC4226) with the X/Y coordinate as
-the counter. The "secret" seed values are base32-encoded strings.
+Paper OTP prints 100 single-use codes on one sheet of paper. Each code is split
+between two halves of the page, so you can't read a full code until you fold them
+together.
 
-## Usage
+![How it works: print the card, fold it back along the line, then hold it up to the light to read the full codes](assets/how-it-works.svg)
 
-Needs Python 3.8 or later.
+## Why paper?
 
-```
+Most second factors need a charged phone, an app or a signal. A sheet of paper
+needs none of them. There's no battery to run out, no account to lose, and nothing
+on it for malware to infect. It works as a backup for when your phone doesn't.
+
+It's still a sheet of secrets, though. Anyone who photographs both halves has your
+codes, and a fake login page can still trick you into typing one.
+
+## Make a card
+
+You need Python 3.8 or later.
+
+```bash
+git clone https://github.com/NateTheSage/Paper.git
+cd Paper
 pip install -r requirements.txt
-
-python3 paper_otp.py new card.pdf                # makes card.pdf and card.secret
-python3 paper_otp.py check card.secret B7        # asks for the code at B7
-python3 paper_otp.py pdf card.secret again.pdf   # reprint from the same secret
-python3 paper_otp.py text card.secret            # plain text, for debug
+python3 paper_otp.py new card.pdf
 ```
 
-Add `--paper letter` to `new` or `pdf` for US Letter instead of A4. Existing files
-are never overwritten. `check` exits with status 0 if the code is valid, 1 if it's
-not, and 2 on any other error.
+This makes two files:
 
-Print the card on one side, fold it back along the line so the print faces out, and
-hold it up to the light with the upright half facing you: each half
-shows three of the six digits.
+- `card.pdf` is the card. Print it on one side, then delete the file.
+- `card.secret` is what checks the codes. Keep it safe: it can recreate every code.
 
-Anyone with the secret or the PDF has every code, so keep the secret safe and
-delete the PDF once it's printed.
+To read a code, fold the sheet back along the line so the print faces out. Hold it
+up to the light with the upright half facing you, and find the position you were
+asked for, like B7.
 
-## Deploying
+## Commands
 
-`check` doesn't remember anything. Your system needs to track which codes were used
-and limit wrong guesses.
+| Command | What it does |
+|---|---|
+| `new card.pdf` | Make a random secret and its card |
+| `check card.secret B7` | Ask for the code at B7 and check it |
+| `pdf card.secret again.pdf` | Print another copy from the same secret |
+| `text card.secret` | Show every code as plain text, for debugging |
 
-When deploying this, it's important to never use the same code twice. It's 
-probably best to pick randomly from the set of codes you've never asked for.
+Run each one as `python3 paper_otp.py <command>`. Add `--paper letter` to `new` or
+`pdf` for US Letter instead of A4. Existing files are never overwritten.
 
-See the example files, both generated with 'aaaaaaaaaaaaaaaa' as the secret (don't
-use that one!).
+`check` exits with status 0 if the code is valid, 1 if it isn't, and 2 for any other
+error, so it's easy to use from a script.
 
-- [Example PDF file](example.pdf)
-- [Example text file](example.txt)
+## Using it for real logins
 
-![Example as PNG](example.png "Example OTP Sheet")
+`check` doesn't remember anything, so the system asking for codes has to:
+
+- **Never accept the same code twice.** Pick a random position you haven't asked for
+  yet, and replace the card before you run out.
+- **Limit wrong guesses.** Six digits is only a million possibilities.
+- **Protect the secret.** Treat it like a password database.
+
+## How the codes work
+
+Codes are standard HOTP ([RFC 4226](https://www.rfc-editor.org/rfc/rfc4226)), with
+the position on the card as the counter: A1 is 0, B1 is 1, and so on to K0, which is
+99. There's no column I, because it looks too much like a 1. New secrets are 160 bits,
+stored as base32.
+
+For a sample, see [example.pdf](example.pdf) and [example.txt](example.txt). Both use
+the secret `aaaaaaaaaaaaaaaa`, so don't use that one!
 
 ## Tests
 
-```
+```bash
 python3 -m unittest
 ```
 
-# More about Coinkite
+## Credits and license
 
-[Learn more about Coinkite](https://coinkite.com/)
+Paper OTP was created in 2014 by Peter D. Gray and Rodolfo Novak at
+[Coinkite](https://coinkite.com/), as
+[coinkite/paper_otp](https://github.com/coinkite/paper_otp). This is an independent
+fork, updated for Python 3.
+
+Coinkite's original code came with two permissive notices: the MIT license in
+[licence.md](licence.md), and BSD-style terms at the top of
+[paper_otp.py](paper_otp.py). Both are kept, so keep both if you redistribute it.
+The lettering in the artwork is drawn from
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono).
