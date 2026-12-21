@@ -4,3 +4,5 @@
 *.swp
 test.pdf
 ENV/
+*.secret
+__pycache__/
