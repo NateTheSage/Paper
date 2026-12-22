@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper OTP</title>
+<meta name="description" content="One hundred single-use login codes on one sheet of paper. You can't read a full code until you fold it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paper OTP: one-time codes you can fold">
+<meta property="og:description" content="One hundred single-use login codes on one sheet of paper. You can't read a full code until you fold it.">
+<meta property="og:url" content="@URL@/">
+<meta property="og:image" content="@URL@/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd84d">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.svg" width="88" height="88" alt="">
+  <h1>Paper OTP</h1>
+  <p class="first">One-time codes you can fold</p>
+
+  <section class="demo" aria-labelledby="demo-title">
+    <h2 id="demo-title">Try it</h2>
+    <p id="demo-text">Each code is split between two halves of the sheet. Fold it back and hold it up to the light to read the codes.</p>
+    <input type="checkbox" id="fold" aria-describedby="demo-text">
+    <label for="fold"><span class="to-fold">Fold the card</span><span class="to-open">Unfold it</span></label>
+    <div class="sheet" aria-hidden="true">
+      <div class="half front">
+        <b></b><b>A</b><b>B</b>
+        <b>1</b><span>3&nbsp;&nbsp;48&nbsp;</span><span>&nbsp;12&nbsp;&nbsp;8</span>
+        <b>2</b><span>&nbsp;&nbsp;12&nbsp;8</span><span>81&nbsp;&nbsp;8&nbsp;</span>
+      </div>
+      <div class="half back">
+        <b></b><b>A</b><b>B</b>
+        <b>1</b><span>&nbsp;28&nbsp;&nbsp;2</span><span>8&nbsp;&nbsp;65&nbsp;</span>
+        <b>2</b><span>34&nbsp;&nbsp;9&nbsp;</span><span>&nbsp;&nbsp;84&nbsp;5</span>
+      </div>
+    </div>
+    <p class="answer">Asked for A1? It's <strong>328482</strong></p>
+  </section>
+
+  <p class="pitch">One sheet holds 100 codes. There's no battery to run out, no account to lose and nothing for malware to infect, so it works as a backup for when your phone doesn't.</p>
+
+  <section aria-labelledby="make-title">
+    <h2 id="make-title">Make a card</h2>
+    <p>You need Python 3.8 or later.</p>
+    <pre id="steps" tabindex="0" aria-label="Commands">git clone https://github.com/NateTheSage/Paper.git
+cd Paper
+pip install -r requirements.txt
+python3 paper_otp.py new card.pdf</pre>
+    <p class="small">Print <code>card.pdf</code> on one side, then delete it. Keep <code>card.secret</code> safe, because it can recreate every code. For US Letter paper, add <code class="flag">--paper letter</code>.</p>
+  </section>
+
+  <section class="limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">It's still a sheet of secrets</h2>
+    <p>Anyone who photographs both halves has your codes, and a fake login page can still trick you into typing one. The Python library for adding cards to real logins is a draft that hasn't been independently reviewed.</p>
+  </section>
+
+  <nav aria-label="More links">
+    <a href="https://github.com/NateTheSage/Paper/blob/master/example.pdf">Sample card</a>
+    <a href="https://github.com/NateTheSage/Paper">GitHub</a>
+    <!-- Change to https://natethesage.github.io/ once that site is live -->
+    <a href="https://github.com/NateTheSage">More by NateTheSage</a>
+  </nav>
+  <p class="small credit">Created in 2014 by Peter D. Gray and Rodolfo Novak at Coinkite, as <a href="https://github.com/coinkite/paper_otp">paper_otp</a>. This is an independent fork.</p>
+</main>
+<script src="copy.js"></script>
+</body>
+</html>
