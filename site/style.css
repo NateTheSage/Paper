@@ -1,0 +1,47 @@
+/* Paper OTP's page: one sheet of paper on the banner's yellow. */
+@font-face{font-family:"JetBrains Mono";src:url(jetbrains-mono.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--yellow:#ffd84d;--ink:#1b1b1f;--soft:#55555f;--blue:#1f4fd8;--red:#d9362b;--shade:#edeef2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding:40px 16px;background:var(--yellow) url(pattern.svg);color:var(--ink);font:16px/1.6 "JetBrains Mono",ui-monospace,monospace;font-feature-settings:"calt" 0}
+main{max-width:688px;margin:auto;padding:44px clamp(20px,8vw,64px) 36px;background:#fff;box-shadow:0 8px 0 #dfb52c;text-align:center}
+.logo{display:block;margin:0 auto 14px}
+h1{margin:0;font-size:clamp(36px,9vw,56px);font-weight:800;line-height:1.1;letter-spacing:-.03em}
+h2{margin:0 0 8px;font-size:20px;font-weight:800;line-height:1.3}
+p{margin:0 0 14px;text-wrap:pretty}
+a{color:var(--blue);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.first{margin-top:8px;font-size:18px;font-weight:600}
+.small{font-size:14px;color:var(--soft)}
+section{margin-top:36px}
+/* The fold line, right across the sheet */
+.demo{margin:32px calc(-1*clamp(20px,8vw,64px)) 36px;padding:32px clamp(20px,8vw,64px) 24px;border-block:2px dashed #b9bac4;background:var(--shade)}
+.demo input{position:absolute;opacity:0}
+.demo label,button{display:inline-block;margin:4px 0 0;padding:10px 20px;border:0;background:var(--blue);color:#fff;font:700 16px/1.5 "JetBrains Mono",ui-monospace,monospace;cursor:pointer}
+.demo label:hover,button:hover{background:#163da9}
+.demo input:focus-visible+label{outline:3px solid var(--blue);outline-offset:3px}
+.to-open,#fold:checked~label .to-fold{display:none}
+#fold:checked~label .to-open{display:inline}
+.sheet{--h:144px;position:relative;width:min(100%,360px);height:calc(2*var(--h));margin:24px auto 0;perspective:1100px}
+.half{position:absolute;inset:0 0 auto;height:var(--h);display:grid;grid-template:repeat(3,1fr)/2.2em 1fr 1fr;place-items:stretch;font-size:clamp(17px,5.4vw,22px);font-weight:700;line-height:1}
+.half>*{display:grid;place-items:center;border:solid #c9cad3;border-width:0 1px 1px 0;white-space:pre}
+.front{background:#fff;color:var(--blue)}
+.half b{color:var(--ink);font-size:16px}
+.back{color:var(--red);background:#fff;transform-origin:50% 100%;transform:rotateX(-180deg);transition:transform .9s cubic-bezier(.5,0,.3,1),background .3s .5s}
+.back b{color:var(--ink)}
+.back::after{content:"";position:absolute;inset:auto 0 0;border:0;border-bottom:2px dashed var(--ink)}
+#fold:checked~.sheet .back{transform:rotateX(0);background:transparent}
+.answer{margin:0;height:0;transform:translateY(-92px);opacity:0;visibility:hidden;font-size:18px;transition:opacity .3s,visibility 0s .3s}
+.answer strong{display:block;font-size:34px;line-height:1.3}
+#fold:checked~.answer{opacity:1;visibility:visible;transition:opacity .3s .8s}
+pre{margin:0 0 12px;padding:16px 18px;overflow-x:auto;background:var(--ink);color:#fff;font:14px/1.7 "JetBrains Mono",ui-monospace,monospace;font-feature-settings:"calt" 0;text-align:left}
+.flag{white-space:nowrap}
+code{font:inherit;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+section>.small{margin:16px 0 0}
+.limits{padding:20px 22px;border:2px solid var(--red)}
+.limits p{margin:0;font-size:15px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin:32px 0 18px}
+nav a{padding:8px 0;font-weight:700}
+.credit{margin:0}
+@media(max-width:480px){body{padding:16px}}
+@media(prefers-reduced-motion:reduce){.back,.answer,#fold:checked~.answer{transition:none}}
